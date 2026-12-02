@@ -1,0 +1,50 @@
+# Progetto 1 – Smart Agriculture con ResNet50
+
+## Descrizione
+
+Il progetto consiste nella realizzazione di un modello di classificazione delle immagini utilizzando TensorFlow e Keras.
+
+L'obiettivo è utilizzare il Transfer Learning, partendo da una rete ResNet50 già addestrata su ImageNet, e adattarla a un problema di classificazione con 5 categorie agricole.
+
+## Come funziona
+
+Il programma è diviso in diverse parti:
+
+- **Generazione dei dati:** viene creato un dataset simulato di 200 immagini da 224×224 pixel, con 3 canali RGB. Le etichette vengono generate casualmente e convertite in formato One-Hot.
+- **ResNet50:** viene caricata la rete preaddestrata su ImageNet, escludendo il classificatore originale. I pesi della rete di base vengono congelati.
+- **Nuovo classificatore:** vengono aggiunti GlobalAveragePooling2D, Dropout con valore 0.3 e un livello Dense con 5 neuroni e attivazione Softmax.
+- **Compilazione:** viene utilizzato Adam con learning rate 0.001, categorical_crossentropy come funzione di perdita e accuracy come metrica.
+- **Addestramento:** il modello viene allenato per 5 epoche, con batch size 32 e il 20% dei dati riservato alla validazione.
+
+## Analisi dei risultati
+
+Al termine dell'addestramento il programma recupera i valori di Accuracy e Loss per ogni epoca.
+
+Vengono inoltre creati due grafici con Matplotlib:
+
+- `andamento_accuracy.png`: mostra l'andamento dell'Accuracy durante il training e la validazione.
+- `andamento_loss.png`: mostra l'andamento della Loss durante il training e la validazione.
+
+Entrambi i grafici vengono salvati automaticamente nella cartella del progetto, in formato PNG a 300 DPI.
+
+Il programma individua anche l'epoca con la Validation Accuracy più alta e quella con la Validation Loss più bassa, mostrando un riepilogo finale.
+
+## Riproducibilità
+
+È stato impostato un SEED pari a 42 per rendere i risultati ripetibili tra le diverse esecuzioni.
+
+## Come eseguire il progetto
+
+È necessario avere installato Python, TensorFlow, NumPy e Matplotlib.
+
+Per avviare il programma:
+
+```bash
+python progetto1m4.py
+```
+
+## Nota sui dati
+
+Per questo esercizio sono stati utilizzati dati casuali, come previsto dalla traccia. Le immagini non rappresentano fotografie agricole reali e le etichette vengono assegnate indipendentemente dai pixel.
+
+Di conseguenza, l'addestramento serve a verificare il corretto funzionamento della rete e della procedura di Transfer Learning, non a ottenere un modello realmente in grado di riconoscere le coltivazioni.
